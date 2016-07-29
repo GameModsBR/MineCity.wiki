@@ -6,6 +6,21 @@ The commands system were created to be easily customizable by the server owners,
 
 **Groups** and **command definitions** are defined in **commands.xml** and can be rearranged or modified as desired, the only thing that should not change is the command definition id as it's used to link the *command definition* to *command function* and functions are not changeable.
 
+## Contents
+ 1. [Customizing the commands.xml](#customizing-the-commandsxml)
+  1. `<minecity-commands>` parameters minecity-commands-parameters
+  2. [`<group>` definition](#group-definition)
+    1. [`id` parameter](#id-parameter)
+    2. [`cmd` parameter](#cmd-parameter)
+    3. [`parent` parameter](#parent-paramenter)
+  3. [`<desc>` definition](#desc-definition)
+  4. [`<command>` definition](#command-definition)
+    1. [`id` parameter](#id-parameter-1)
+    2. [`parent` parameter](#parent-paramenter-1)
+    3. [`cmd` parameter](#cmd-parameter-1)
+  5. [`<syntax>` definition](#syntax-definition)
+  6. [Creating a command function](#creating-a-command-function)
+  
 ## Customizing the commands.xml
 This is the basic file structured, the file must look like this:
 ```xml
