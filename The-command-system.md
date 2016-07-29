@@ -8,7 +8,7 @@ The commands system were created to be easily customizable by the server owners,
 
 ## Contents
  1. [Customizing the commands.xml](#customizing-the-commandsxml)
-  1. `<minecity-commands>` parameters minecity-commands-parameters
+  1. [`<minecity-commands>` parameters](#minecity-commands-parameters)
   2. [`<group>` definition](#group-definition)
     1. [`id` parameter](#id-parameter)
     2. [`cmd` parameter](#cmd-parameter)
