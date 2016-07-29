@@ -12,11 +12,11 @@ The commands system were created to be easily customizable by the server owners,
   2. [`<group>` definition](#group-definition)
     1. [`id` parameter](#id-parameter)
     2. [`cmd` parameter](#cmd-parameter)
-    3. [`parent` parameter](#parent-paramenter)
+    3. [`parent` parameter](#parent-parameter)
   3. [`<desc>` definition](#desc-definition)
   4. [`<command>` definition](#command-definition)
     1. [`id` parameter](#id-parameter-1)
-    2. [`parent` parameter](#parent-paramenter-1)
+    2. [`parent` parameter](#parent-parameter-1)
     3. [`cmd` parameter](#cmd-parameter-1)
   5. [`<syntax>` definition](#syntax-definition)
   6. [Creating a command function](#creating-a-command-function)
@@ -86,13 +86,13 @@ An example of fully defined command tag:
 ```
 
 #### `id` parameter
-It differs from group id definition, a command id is the internal name to identify the function that will execute the command, if you use an invalid id the command will be unusable, you can define multiple `<command>` tags with the same id and different descriptions for example as long as they does not have the same parent, you can't do that with groups.
+It differs from [group id](#id-parameter) definition, a command id is the internal name to identify the function that will execute the command, if you use an invalid id the command will be unusable, you can define multiple `<command>` tags with the same id and different descriptions for example as long as they does not have the same parent, you can't do that with groups.
 
 #### `parent` parameter
-Exactly the same as the group's parent parameter.
+Exactly the same as the [group's parent parameter](#parent-parameter).
 
 #### `cmd` parameter
-Exactly the same as the group's cmd parameter.
+Exactly the same as the [group's cmd parameter](#cmd-parameter).
 
 ### `<syntax>` definition
 A simple informative text that defines the command syntax, will be displayed on help commands.
