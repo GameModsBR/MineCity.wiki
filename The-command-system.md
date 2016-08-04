@@ -101,7 +101,7 @@ A simple informative text that defines the command syntax, will be displayed on 
 ## Creating a command function
 This section is for developers who wants to create completely new commands.
 
-A command function is basically a public java method that receives `CommandSender`, `List<String>` and `String[]` as arguments, the method can have any modifier as long as it's public, it can also have any return type but `CommandResult` is recommended. The method must also be annotated with `@Command` annotation.
+A command function is basically a public java method that receives `CommandEvent` as argument, the method can have any modifier as long as it's public, it can also have any return type but `CommandResult` is recommended. The method must also be annotated with `@Command` annotation.
 
 The command execution will be considered failed if:
  - the method returns a `CommandResult` with a failure state
@@ -122,44 +122,44 @@ public class Example
    public MineCity mineCity;
 
    @Command("example.1")
-   public static CommandResult<Void> staticMethod(CommandSender sender, List<String> path, String[] args)
+   public static CommandResult<Void> staticMethod(CommandEvent ev)
    {
-      sender.send(new Message("example.1", "Example 1"));
+      ev.sender.send(new Message("example.1", "Example 1"));
       return CommandResult.success();
    }
 
    @Command(value = "example.2", args = @Arg(name = "opt", type=Arg.Type.PREDEFINED, options = {"a","b","c"}, optional=true))
-   public CommandResult<String> instanceMethod(CommandSender sender, List<String> path, String[] args)
+   public CommandResult<String> instanceMethod(CommandEvent ev)
    {
-      if(args.length != 0)
+      if(ev.args.length != 0)
           return new CommandResult<>(new Message("example.2.bad-args-size", "This function receives only one argument"));
 
       List<String> validValues = Arrays.asList("a","b","c","d");
 
-      if(!validValues.contains(args[0]))
+      if(!validValues.contains(ev.args[0]))
           return new CommandResult<>(new Message("example.2.bad-value",
                   "The value ${val} is invalid, valid values are ${valid}", new Object[][]{
-                      {"val",args[0]},  {"valid",validValues}
+                      {"val",ev.args[0]},  {"valid",validValues}
                   }
           ));
 
       return new CommandResult<>(new Message("example.2.success",
                   "Valid value: ${val}",
-                  new Object[]{"val",args[0]}
-      ), args[0]);
+                  new Object[]{"val",ev.args[0]}
+      ), ev.args[0]);
    }
 
    @Command(value = "example.3", console = false,
        args = { @Arg(name="player", type=Arg.Type.PLAYER), @Arg(name="city", type=Arg.Type.CITY, sticky=true) }
    )
-   public Message returnsMessage(CommandSender sender, List<String> path, String[] args)
+   public Message returnsMessage(CommandEvent ev)
        throws DataSourceException
    {
-       if(args.length < 2)
+       if(ev.args.length < 2)
            return new Message("example.3.invalid-args", "Please type the player name and a city name");
        
-       String playerName = args[0];
-       String cityName = String.join(" ", Arrays.asList(args).subList(1, args.length));
+       String playerName = ev.args[0];
+       String cityName = String.join(" ", Arrays.asList(ev.args).subList(1, ev.args.length));
 
        City city = mineCity.dataSource.getCityByName(cityName).orElse(null);
        if(city == null)
